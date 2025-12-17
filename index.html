@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Rosmery Pagina Personal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #6a11cb;
+            --secondary: #8a2be2;
+            --accent: #b19cd9;
+            --light: #f5f0ff;
+            --dark: #4b0082;
+            --text: #333333;
+            --shadow: 0 10px 30px rgba(106, 17, 203, 0.1);
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f0ff 0%, #e6d9ff 100%);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 25px;
+            box-shadow: 0 25px 80px rgba(106, 17, 203, 0.2);
+            overflow: hidden;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header con efecto de gradiente morado */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            text-align: center;
+            padding: 4rem 2rem 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+            opacity: 0.2;
+        }
+
+        .profile-photo-container {
+            width: 180px;
+            height: 180px;
+            margin: 0 auto 1.5rem;
+            position: relative;
+        }
+
+        .profile-photo {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 8px solid rgba(255, 255, 255, 0.4);
+            object-fit: cover;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+        }
+
+        .profile-photo:hover {
+            transform: scale(1.05);
+            border-color: rgba(255, 255, 255, 0.8);
+        }
+
+        .profile-photo-container::after {
+            content: '';
+            position: absolute;
+            top: -8px;
+            left: -8px;
+            right: -8px;
+            bottom: -8px;
+            border-radius: 50%;
+            border: 2px dashed rgba(255, 255, 255, 0.6);
+            animation: spin 20s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        header .tagline {
+            font-size: 1.3rem;
+            opacity: 0.95;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .highlight {
+            color: #ffd700;
+            font-weight: 600;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+        }
+
+        main {
+            padding: 2.5rem;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            color: var(--primary);
+            font-size: 1.6rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.7rem;
+            border-bottom: 3px solid var(--primary);
+        }
+
+        .section-title i {
+            margin-right: 15px;
+            font-size: 1.8rem;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .info-card {
+            background: var(--light);
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            border-left: 5px solid var(--primary);
+            transition: all 0.3s ease;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(106, 17, 203, 0.15);
+            border-left: 5px solid var(--secondary);
+        }
+
+        .info-card h3 {
+            color: var(--primary);
+            font-size: 1.2rem;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .info-card h3 i {
+            margin-right: 10px;
+        }
+
+        .info-card p {
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.8rem;
+        }
+
+        .contact-item i {
+            width: 30px;
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+
+        /* Sección de voley */
+        .sports-section {
+            background: linear-gradient(to right, rgba(138, 43, 226, 0.05), rgba(177, 156, 217, 0.08));
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2.5rem;
+            border: 1px solid rgba(138, 43, 226, 0.1);
+        }
+
+        .volleyball-icon {
+            font-size: 2.5rem;
+            color: #8a2be2;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .hobbies {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-top: 1rem;
+        }
+
+        .hobby-tag {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            box-shadow: 0 5px 15px rgba(106, 17, 203, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .hobby-tag:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(106, 17, 203, 0.3);
+        }
+
+        /* Estilos para la imagen de Haikyuu */
+        .haikyuu-section {
+            margin-top: 2rem;
+            text-align: center;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(245, 240, 255, 0.9) 100%);
+            border-radius: 15px;
+            border: 2px dashed var(--primary);
+        }
+
+        .haikyuu-title {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .haikyuu-title i {
+            margin-right: 10px;
+            color: #ff6b6b;
+        }
+
+        .haikyuu-link {
+            display: inline-block;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            max-width: 100%;
+        }
+
+        .haikyuu-link:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        .haikyuu-image {
+            width: 100%;
+            max-width: 600px;
+            height: auto;
+            border-radius: 10px;
+            border: 3px solid var(--secondary);
+            transition: all 0.3s ease;
+        }
+
+        .haikyuu-link:hover .haikyuu-image {
+            border-color: #ff6b6b;
+        }
+
+        .haikyuu-caption {
+            margin-top: 1rem;
+            color: var(--secondary);
+            font-style: italic;
+            font-weight: 500;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            font-size: 1.5rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(106, 17, 203, 0.3);
+        }
+
+        .social-link:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 12px 25px rgba(106, 17, 203, 0.4);
+        }
+
+        .social-link.facebook { background: linear-gradient(135deg, #3b5998, #8b9dc3); }
+        .social-link.instagram { background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045); }
+        .social-link.whatsapp { background: linear-gradient(135deg, #25d366, #128c7e); }
+        .social-link.tiktok { background: linear-gradient(135deg, #000000, #69c9d0, #ee1d52); }
+
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        .heart {
+            color: #ff6b9d;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem;
+            }
+            
+            header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .profile-photo-container {
+                width: 150px;
+                height: 150px;
+            }
+            
+            main {
+                padding: 1.5rem;
+            }
+            
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .social-link {
+                width: 50px;
+                height: 50px;
+                font-size: 1.3rem;
+            }
+            
+            .haikyuu-title {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="profile-photo-container">
+                <img src="https://scontent.ftcq3-1.fna.fbcdn.net/v/t39.30808-6/447292236_1550121648887108_2961524737863341890_n.jpg?_nc_cat=102&ccb=1-7&_nc_sid=6ee11a&_nc_eui2=AeE_-kFZNhhNGIJpdhEjQpl5ysTRFZ6uqLjKxNEVnq6ouK38IR4emUR2vrSCXAPLOb6LfZOE3DbyhHK8sN9mrGlG&_nc_ohc=oJDBArNS7kAQ7kNvwGDhctN&_nc_oc=AdkDnJ-nWcvijtveYAX_vgYbZqiITlvfWq7gFuh2UEaFkcIVlfRYYjHsDaBnxbYNxrU2abKdLCH4HAXgD-YZzLez&_nc_zt=23&_nc_ht=scontent.ftcq3-1.fna&_nc_gid=vgVEw24wo0DuVE_-W6Djsw&oh=00_AfnZx9TO6HvLvAcE7TEIcxIyl39sL2rADY4esWheySXnWQ&oe=69417E63" alt="Mi foto de perfil" class="profile-photo">
+            </div>
+            <h1>ROSMERY ATENCIO</h1>
+            <p class="tagline">Estudiante | <span class="highlight">Voleibolista</span> apasionado | Amante de la vida activa</p>
+        </header>
+
+        <main>
+            <!-- INFORMACIÓN PERSONAL -->
+            <section class="info-section">
+                <h2 class="section-title"><i class="fas fa-user-circle"></i> Información Personal</h2>
+                <div class="info-grid">
+                    <div class="info-card">
+                        <h3><i class="fas fa-birthday-cake"></i> Sobre Mí</h3>
+                        <p><strong>Fecha de Nacimiento:</strong> 07 de Enero, 2005</p>
+                        <p><strong>Edad:</strong> 19 años</p>
+                        <p><strong>Ubicación:</strong> Desaguadero, Puno, Perú</p>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h3><i class="fas fa-phone-alt"></i> Contacto</h3>
+                        <div class="contact-item">
+                            <i class="fas fa-mobile-alt"></i>
+                            <span><strong>Teléfono:</strong> +51 927373328</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span><strong>Email:</strong> rosmeryatencio05@gmail.com</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-language"></i>
+                            <span><strong>Idiomas:</strong> Español (Castellano), Inglés (Básico)</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- EDUCACIÓN -->
+            <section class="info-section">
+                <h2 class="section-title"><i class="fas fa-graduation-cap"></i> Educación</h2>
+                <div class="info-grid">
+                    <div class="info-card">
+                        <h3><i class="fas fa-school"></i> Educación Secundaria</h3>
+                        <p><strong>Institución:</strong> I.E.S. Tecnico Comercial Desaguadero</p>
+                        <p><strong>Periodo:</strong> 2017 - 2022</p>
+                        <p><strong>Logros:</strong> Participación en campeonatos de voleibol escolar</p>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h3><i class="fas fa-university"></i> Educación Superior</h3>
+                        <p><strong>Universidad o Instituto:</strong> I.E.S.T.P - Desaguadero</p>
+                        <p><strong>Carrera:</strong> Ingeniería de Sistemas</p>
+                        <p><strong>Periodo:</strong> 2025 - Presente</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- DEPORTES - VOLEY -->
+            <section class="info-section sports-section">
+                <h2 class="section-title"><i class="fas fa-volleyball-ball volleyball-icon"></i> Mi Pasión: Voleibol</h2>
+                <div class="info-grid">
+                    <div class="info-card">
+                        <h3><i class="fas fa-trophy"></i> Experiencia en Voleibol</h3>
+                        <p><strong>Años practicando:</strong> 5 años</p>
+                        <p><strong>Puesto favorito:</strong> Recepcionar y Armadora</p>
+                        <p><strong>Nivel:</strong> Competitiva</p>
+                        <p>El voleibol no es solo un deporte para mí, es una pasión que me ha enseñado valores como el trabajo en equipo, la disciplina y la superación personal. Me encanta la energía y camaradería que se vive en la cancha.</p>
+                    </div>
+                </div>
+                
+                <!-- SECCIÓN DE HAIKYUU AÑADIDA AQUÍ -->
+                <div class="haikyuu-section">
+                    <h3 class="haikyuu-title">
+                        <i class="fas fa-external-link-alt"></i> Inspiración del anime Haikyuu!!
+                    </h3>
+                    <a href="https://i.pinimg.com/1200x/8f/d3/e8/8fd3e88dd054a1865051d38c046edb67.jpg" 
+                       target="_blank" 
+                       class="haikyuu-link">
+                        <img src="https://i.pinimg.com/1200x/8f/d3/e8/8fd3e88dd054a1865051d38c046edb67.jpg" 
+                             alt="Wallpaper de Haikyuu!! con personajes principales" 
+                             class="haikyuu-image">
+                    </a>
+                    <p class="haikyuu-caption">¡Haz clic en la imagen para verla en tamaño completo!</p>
+                </div>
+                
+                <h3 style="margin-top: 2rem; color: var(--primary);">🏐 Otros deportes y actividades que disfruto:</h3>
+                <div class="hobbies">
+                    <span class="hobby-tag">🏃‍♀️ Running</span>
+                    <span class="hobby-tag">🚴‍♀️ Ciclismo</span>
+                    <span class="hobby-tag">🧘‍♀️ Yoga</span>
+                </div>
+            </section>
+
+            <!-- INTERESES Y HOBBIES -->
+            <section class="info-section">
+                <h2 class="section-title"><i class="fas fa-heart"></i> Intereses y Hobbies</h2>
+                <div class="info-grid">
+                    <div class="info-card">
+                        <h3><i class="fas fa-music"></i> Música</h3>
+                        <p>Disfruto escuchar diversos géneros musicales, especialmente pop y música regional. Me gusta asistir a conciertos y descubrir nueva música.</p>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h3><i class="fas fa-tv"></i> Kdramas</h3>
+                        <p>Me encanta ver series coreanas (kdramas) de diversos géneros como romance, comedia, thriller, etc. Algunos de mis favoritos son King The Lang, Cuando el Telefono Suena, The Best Thing, Propuesta Laboral, etc.</p>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h3><i class="fas fa-gamepad"></i> Videojuegos</h3>
+                        <p>En mi tiempo libre disfruto jugando videojuegos, especialmente juegos de deportes y estrategia. Me gusta la estrategia y la inmersión que ofrecen.</p>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h3><i class="fas fa-paw"></i> Animales</h3>
+                        <p>Adoro los animales, especialmente los perros. Tengo un compañero canino llamado Max, un mestizo de 3 años que es mi compañero fiel.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SOBRE MÍ -->
+            <section class="info-section">
+                <h2 class="section-title"><i class="fas fa-star"></i> Sobre Mí</h2>
+                <div class="info-card">
+                    <p>Soy una persona alegre, responsable y apasionada por el deporte. Me gusta pasar tiempo con mi familia y amigos, practicar voleibol y aprender cosas nuevas cada día.</p>
+                    <p style="margin-top: 1rem;">Creo firmemente en valores como la honestidad, el trabajo en equipo, la empatía y la constancia. Me gusta enfrentar nuevos desafíos y aprender de cada experiencia.</p>
+                    <p style="margin-top: 1rem;">Actualmente me encuentro enfocada en mis estudios y en mejorar mis habilidades deportivas, mientras disfruto del camino y las personas que voy conociendo.</p>
+                    
+                    <div style="margin-top: 1.5rem; padding: 1rem; background: linear-gradient(135deg, rgba(138, 43, 226, 0.1) 0%, rgba(177, 156, 217, 0.15) 100%); border-radius: 10px;">
+                        <h3 style="color: var(--primary); margin-bottom: 0.5rem;">Mi filosofía de vida:</h3>
+                        <p><em>"Cada día es una nueva oportunidad para crecer, aprender y ser mejor que ayer."</em></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- REDES SOCIALES -->
+            <section class="info-section" style="text-align: center;">
+                <h2 class="section-title" style="justify-content: center;"><i class="fas fa-share-alt"></i> Conectemos</h2>
+                <p style="margin-bottom: 1.5rem; font-size: 1.1rem;">¡Me encantaría conocerte! Sígueme en mis redes sociales:</p>
+                
+                <div class="social-links">
+                    <a href="https://web.facebook.com/" target="_blank" class="social-link facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="https://www.instagram.com/rosmery_atencio" target="_blank" class="social-link instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://wa.me/51927373328" target="_blank" class="social-link whatsapp">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                    <a href="https://www.tiktok.com/@rosmery.atencio" target="_blank" class="social-link tiktok">
+                        <i class="fab fa-tiktok"></i>
+                    </a>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; <span id="current-year">2025</span> ROSMERY ATENCIO. Todos los derechos reservados.</p>
+            <p style="margin-top: 0.5rem; font-size: 1rem;">Hecho con <span class="heart">❤️</span> en Desaguadero, Perú</p>
+        </footer>
+    </div>
+
+    <script>
+        // Actualizar año automáticamente
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+        
+        // Efecto de animación para las tarjetas al hacer scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+            
+            // Aplicar a todas las tarjetas
+            document.querySelectorAll('.info-card').forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                observer.observe(card);
+            });
+            
+            // Animación para el título
+            const title = document.querySelector('header h1');
+            title.style.animation = 'none';
+            setTimeout(() => {
+                title.style.animation = 'fadeIn 1.5s ease';
+            }, 100);
+        });
+    </script>
+</body>
+</html>
